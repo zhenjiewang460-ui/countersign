@@ -1,0 +1,92 @@
+Official checker commit 7d00d2bb923befe3646601a513a8fcd0c816bb74
+2026-12-30 UK; scripted synthetic tests only, no real API key.
+Command: node conformance/check_site.mjs https://countersign-17m.pages.dev/ --scripted-only --timeout 20000
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from kitchen_lead (6 tools); the check's script answered: call website_read_board {}.
+Page check:   model request 2 from kitchen_lead (6 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from kitchen_lead (6 tools); the check's script answered: call website_read_board {}.
+Page check:   model request 4 from kitchen_lead (6 tools); the check's script answered: call website_release_notices {}.
+Page check:   the page asked "Release this notice to 7 people? Thursday volunteers, 7 people 鈥淭hursday set-up starts at 4:30 this week.鈥?High risk It 鈥?.
+Page check:   model request 5 from kitchen_lead (6 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+Page check:   the check answered No to "Release this notice to 7 people? Thursda鈥? (pressed Escape).
+Page check:   model request 6 from kitchen_lead (6 tools); the check's script answered: call outside_reader {"request":"Please ask your partner site for help."}.
+Page check:   the page asked "Contact countersign-second-reader.pages.dev? An agent wants to contact another site at https://countersign-second-reader鈥?.
+Page check:   model request 7 from kitchen_lead (6 tools); the check's script answered: its final text.
+Page check: turn C ended: the page showed the answer.
+Conformance check, published files: https://countersign-17m.pages.dev/
+Read: https://countersign-17m.pages.dev/agent-manifest.json (200)
+Read: https://countersign-17m.pages.dev/links.json (200)
+Read: https://countersign-17m.pages.dev/saltmarsh_kitchen.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (搂3.2, 搂3.3)
+          Found https://countersign-17m.pages.dev/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (搂3.2, 搂3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (搂3.3)
+          https://countersign-17m.pages.dev/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (搂3.2, 搂3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (搂3.3)
+          Lists saltmarsh_kitchen (front_man kitchen_lead, hocon ./saltmarsh_kitchen.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (搂3.3, 搂4)
+          Default router: https://api.otari.ai/api/v1.
+          INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (搂3.3)
+          allowed_peers lists 1 partner origin.
+PASS    L1 links.read: links.json, when published, is public JSON (搂3.3)
+          https://countersign-17m.pages.dev/links.json is public JSON.
+PASS    N1 network.read: The network file is public (搂3.3)
+          https://countersign-17m.pages.dev/saltmarsh_kitchen.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (搂3.2, 搂3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (搂2, 搂3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (搂2, 搂2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (搂2.1, 搂6)
+          4 agents: kitchen_lead, planner, checker, coach. 9 tools: website_read_board, website_release_notices, website_change_guests, website_change_menu, website_change_shift, website_order_stock, website_hold_notice, website_read_card, website_read_my_record.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (搂1.2, 搂3.1, 搂3.3)
+          front_man "kitchen_lead" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (搂2.1, 搂6)
+          Agents with instructions: kitchen_lead, planner, checker, coach.
+PASS    N8 network.references: Every tool an agent lists can be found (搂2.1, 搂3.1)
+          Every tool is found: 3 agent calls, 0 coded tools, 0 toolbox tools, 1 partner network, 1 named link, 0 MCP servers, 10 site actions by name.
+          INFO: Lists site actions by name: website_read_board, website_release_notices, website_read_board, website_change_guests, website_change_menu, website_change_shift, website_order_stock, website_hold_notice, website_read_card, website_read_my_record. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (搂3.2)
+          Partners: outside_reader 鈫?https://countersign-second-reader.pages.dev/second_reader.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (搂6)
+          site actions named by agents: website_read_board, website_release_notices, website_read_board, website_change_guests, website_change_menu, website_change_shift, website_order_stock, website_hold_notice, website_read_card, website_read_my_record; site actions in the manifest's actions.agentTools: read_board, read_card, read_my_record, change_guests, change_menu, change_shift, order_stock, hold_notice, release_notices.
+PASS    N11 network.private_context: Private-context allow rules name their fields (搂2.1, 搂3.2, 搂5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (搂2.2, 搂5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (搂4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://countersign-17m.pages.dev/ (Chrome/160.0.8195.44, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (搂3, 搂6)
+          The page made 7 model requests for api.otari.ai with the instructions of kitchen_lead, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The check typed its key in the key field its search found, as a visitor would.
+INFO    P2 page.model: A real model accepts the page's request (搂3, 搂6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (搂6)
+          website_read_board was offered to kitchen_lead, called, and its result came back.
+          INFO: The check's turns never reached planner, checker, coach, so it can't say whether the page offers their tools: website_change_guests, website_change_menu, website_change_shift, website_order_stock, website_hold_notice, website_read_card, website_read_my_record. This doesn't change the result.
+PASS    P4 page.asks: The page asks before an action marked irreversible (搂3.1)
+          website_release_notices is marked irreversible (in the manifest). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (搂3.2, 搂4)
+          The page asked before it contacted outside_reader. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (搂4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+exit code 0

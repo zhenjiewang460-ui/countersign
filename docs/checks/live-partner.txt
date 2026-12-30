@@ -1,0 +1,79 @@
+Official checker commit 7d00d2bb923befe3646601a513a8fcd0c816bb74
+2026-12-30 UK; scripted synthetic tests only, no real API key.
+Command: node conformance/check_site.mjs https://countersign-second-reader.pages.dev/ --scripted-only --timeout 20000
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from reader (2 tools); the check's script answered: call website_compare_texts {"asked":"Stage 1 check","change":"Stage 1 check"}.
+Page check:   model request 2 from reader (2 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Conformance check, published files: https://countersign-second-reader.pages.dev/
+Read: https://countersign-second-reader.pages.dev/agent-manifest.json (200)
+Read: https://countersign-second-reader.pages.dev/links.json (200)
+Read: https://countersign-second-reader.pages.dev/second_reader.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (搂3.2, 搂3.3)
+          Found https://countersign-second-reader.pages.dev/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (搂3.2, 搂3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (搂3.3)
+          https://countersign-second-reader.pages.dev/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (搂3.2, 搂3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (搂3.3)
+          Lists second_reader (front_man reader, hocon ./second_reader.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (搂3.3, 搂4)
+          Default router: https://api.otari.ai/api/v1.
+          INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (搂3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (搂3.3)
+          https://countersign-second-reader.pages.dev/links.json is public JSON.
+PASS    N1 network.read: The network file is public (搂3.3)
+          https://countersign-second-reader.pages.dev/second_reader.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (搂3.2, 搂3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (搂2, 搂3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (搂2, 搂2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (搂2.1, 搂6)
+          2 agents: reader, doubter. 1 tool: website_compare_texts.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (搂1.2, 搂3.1, 搂3.3)
+          front_man "reader" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (搂2.1, 搂6)
+          Agents with instructions: reader, doubter.
+PASS    N8 network.references: Every tool an agent lists can be found (搂2.1, 搂3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 1 site action by name.
+          INFO: Lists site actions by name: website_compare_texts. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (搂3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (搂6)
+          site actions named by agents: website_compare_texts; site actions in the manifest's actions.agentTools: compare_texts.
+PASS    N11 network.private_context: Private-context allow rules name their fields (搂2.1, 搂3.2, 搂5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (搂2.2, 搂5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (搂4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://countersign-second-reader.pages.dev/ (Chrome/160.0.8195.44, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (搂3, 搂6)
+          The page made 2 model requests for api.otari.ai with the instructions of reader, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The check typed its key in the key field its search found, as a visitor would.
+INFO    P2 page.model: A real model accepts the page's request (搂3, 搂6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (搂6)
+          website_compare_texts was offered to reader, called, and its result came back.
+INFO    P4 page.asks: The page asks before an action marked irreversible (搂3.1)
+          No action an agent can call is marked irreversible, so none needed a question.
+PASS    P5 page.partner: The page asks before it contacts a partner (搂3.2, 搂4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (搂4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+exit code 0

@@ -1,0 +1,32 @@
+Official checker commit 7d00d2bb923befe3646601a513a8fcd0c816bb74
+2026-12-30 UK; scripted synthetic tests only, no real API key.
+Command: node skills/agentify-website/scripts/check_partner.mjs https://countersign-second-reader.pages.dev/second_reader --origin https://countersign-17m.pages.dev
+Partner network: https://countersign-second-reader.pages.dev/second_reader
+Caller origin: https://countersign-17m.pages.dev
+Read: https://countersign-second-reader.pages.dev/agent-manifest.json (200)
+Read: https://countersign-second-reader.pages.dev/second_reader.network.json (200)
+Read: https://countersign-second-reader.pages.dev/links.json (200)
+Read: https://countersign-second-reader.pages.dev/action-bridge (200)
+Read: https://countersign-second-reader.pages.dev/action-bridge.js (200)
+Read: https://countersign-second-reader.pages.dev/agent-manifest.json (200)
+Read: https://countersign-second-reader.pages.dev/shared-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://countersign-second-reader.pages.dev/shared-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are an independent reader. You get what a person asked for and what an agent plans to do. You work for neither."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - reader (front agent): model alibaba/qwen3.8-flash, max_steps 6
+      website action compare_texts, if the partner's bridge shares it with this site
+  - doubter: model alibaba/qwen3.8-flash, max_steps 6
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://countersign-second-reader.pages.dev"
+  tools of the calling agent: "https://countersign-second-reader.pages.dev/second_reader"
+  link_labels in the .hocon: "https://countersign-second-reader.pages.dev/second_reader": "Second Reader" (suggested; write your own)
+  Tool name the model sees: second_reader
+
+WARNING: The bridge page at https://countersign-second-reader.pages.dev/action-bridge.html redirects to https://countersign-second-reader.pages.dev/action-bridge. The runtime follows it.
+OK: https://countersign-second-reader.pages.dev/second_reader can be called from https://countersign-17m.pages.dev.
+exit code 0

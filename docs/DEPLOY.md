@@ -1,6 +1,8 @@
 # Deployment
 
-Nothing has been published. `site/` and `partner-site/` are static folders. There's no build step, no server code and no database, so free plans are enough.
+Published on 30 December 2026: [main site](https://countersign-17m.pages.dev/) and [Second Reader](https://countersign-second-reader.pages.dev/). The official checker passed scripted-only on both sites and the partner checker passed; see [main](checks/live-main.txt), [partner](checks/live-partner.txt) and [cross-origin](checks/live-cross-origin.txt). No real-model request or human study was run. 
+
+`site/` and `partner-site/` are static folders. There's no build step, no server code and no database, so free plans are enough.
 
 Put them on **two different origins**. The page asks before it contacts a partner on another origin, and the partner's check then runs on its own address. That is worth showing. Two repositories under one GitHub Pages account share an origin, so neither would happen.
 

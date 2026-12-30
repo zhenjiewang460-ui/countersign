@@ -1,0 +1,99 @@
+1
+00:00:00,200 --> 00:00:05,850
+I once handed document work to teammates and didn't check closely.
+
+2
+00:00:05,900 --> 00:00:09,650
+Basic layout errors turned up at submission.
+
+3
+00:00:09,700 --> 00:00:13,709
+Now AI agents ask us to approve things all day.
+
+4
+00:00:13,759 --> 00:00:15,350
+Do we really check?
+
+5
+00:00:16,200 --> 00:00:20,398
+In this made-up kitchen, agents only propose.
+
+6
+00:00:20,448 --> 00:00:25,967
+I see what I asked, what will change, and what's on record.
+
+7
+00:00:26,017 --> 00:00:26,911
+I approve.
+
+8
+00:00:26,961 --> 00:00:34,934
+Only now a word check speaks up: this goes to everyone, not just Friday's volunteers.
+
+9
+00:00:34,984 --> 00:00:36,350
+I send it back.
+
+10
+00:00:37,200 --> 00:00:46,628
+How closely I check depends on the risk: what a mistake costs, whether it can be undone, and signs of one.
+
+11
+00:00:46,678 --> 00:00:49,221
+A new shift lead is low risk.
+
+12
+00:00:49,271 --> 00:00:52,350
+One click, and I can still undo it.
+
+13
+00:00:53,200 --> 00:00:56,061
+A dish without nuts is high risk.
+
+14
+00:00:56,111 --> 00:01:00,470
+Approve stays shut until I've compared every line.
+
+15
+00:01:00,520 --> 00:01:03,469
+No setting or agent can skip that.
+
+16
+00:01:03,519 --> 00:01:07,350
+What can't be undone always gets this check.
+
+17
+00:01:08,200 --> 00:01:15,730
+The trial compares this with one question on every card, using project tasks: editing, sending, deleting.
+
+18
+00:01:15,780 --> 00:01:17,174
+Some hide a mistake.
+
+19
+00:01:17,224 --> 00:01:20,350
+There are no results yet, and I'll go first.
+
+20
+00:01:21,200 --> 00:01:29,070
+I set the test first: it fails if low-risk work gets no cheaper, or more high-risk mistakes get through.
+
+21
+00:01:29,120 --> 00:01:36,761
+In simulation, it let fewer high-risk mistakes through than any rival, but low-risk rework cost more.
+
+22
+00:01:36,811 --> 00:01:39,350
+So it fails, and the page says so.
+
+23
+00:01:40,200 --> 00:01:48,379
+With my permission, an agent from another site takes a look, and its check runs on its own page.
+
+24
+00:01:48,429 --> 00:01:51,807
+This demo uses a scripted guide, not AI.
+
+25
+00:01:51,857 --> 00:01:56,350
+Add your key, and a real model runs the same network.

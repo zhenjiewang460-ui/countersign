@@ -1,0 +1,6090 @@
+{
+  "note": "Computer simulation with assumed reviewers and assumed risks. No people took part.",
+  "assumptions": {
+    "missLeft": {
+      "glance": 1,
+      "readback": 0.6,
+      "lines": 0.35
+    },
+    "seconds": {
+      "glance": 6,
+      "readback": 11,
+      "lines": 19,
+      "objection": 8
+    },
+    "tiring": 0.35,
+    "leaning": 1.2,
+    "heeds": 0.8,
+    "finds": 1,
+    "mistakeRate": 0.1,
+    "repair": 30,
+    "redo": 2,
+    "queue": 60,
+    "practiceRounds": 2,
+    "reviewers": 2000,
+    "seed": 20270111,
+    "shareHigh": 0.2,
+    "shareLow": 0.5,
+    "missing": 0.1,
+    "tooLow": 0.05,
+    "tooHigh": 0.1,
+    "highMistakes": 1,
+    "riskSeed": 20261229
+  },
+  "main": {
+    "policies": {
+      "risk": {
+        "lowMinutes": 117.1,
+        "lowChecking": 13.2,
+        "lowMissed": 29.3,
+        "lowBlocked": 8.5,
+        "mediumMissed": 18.1,
+        "mediumMinutes": 89.5,
+        "highMissed": 12.5,
+        "highChecking": 30.8,
+        "highBlocked": 8.4,
+        "queueMinutes": 11.4
+      },
+      "linesWords": {
+        "lowMinutes": 85.2,
+        "lowChecking": 31.8,
+        "lowMissed": 12.6,
+        "lowBlocked": 8.5,
+        "mediumMissed": 11.7,
+        "mediumMinutes": 81.7,
+        "highMissed": 13.2,
+        "highChecking": 31.8,
+        "highBlocked": 8.4,
+        "queueMinutes": 19.1
+      },
+      "overallWords": {
+        "lowMinutes": 86.9,
+        "lowChecking": 23.7,
+        "lowMissed": 15.8,
+        "lowBlocked": 8.5,
+        "mediumMissed": 15.3,
+        "mediumMinutes": 84.2,
+        "highMissed": 16.6,
+        "highChecking": 23.8,
+        "highBlocked": 8.4,
+        "queueMinutes": 14.2
+      },
+      "shipped": {
+        "lowMinutes": 88.1,
+        "lowChecking": 23.1,
+        "lowMissed": 16.4,
+        "lowBlocked": 8.5,
+        "mediumMissed": 15.3,
+        "mediumMinutes": 83.6,
+        "highMissed": 17.1,
+        "highChecking": 23.2,
+        "highBlocked": 8.4,
+        "queueMinutes": 13.9
+      },
+      "readbackWords": {
+        "lowMinutes": 94.8,
+        "lowChecking": 18.5,
+        "lowMissed": 20.2,
+        "lowBlocked": 8.5,
+        "mediumMissed": 19.2,
+        "mediumMinutes": 90.5,
+        "highMissed": 20.6,
+        "highChecking": 18.5,
+        "highBlocked": 8.4,
+        "queueMinutes": 11.1
+      },
+      "words": {
+        "lowMinutes": 117.7,
+        "lowChecking": 10.3,
+        "lowMissed": 30.5,
+        "lowBlocked": 8.5,
+        "mediumMissed": 28.6,
+        "mediumMinutes": 110.1,
+        "highMissed": 30.9,
+        "highChecking": 10.3,
+        "highBlocked": 8.4,
+        "queueMinutes": 6.2
+      },
+      "riskShuffled": {
+        "lowMinutes": 104.3,
+        "lowChecking": 18.8,
+        "lowMissed": 23.2,
+        "lowBlocked": 8.5,
+        "mediumMissed": 21,
+        "mediumMinutes": 96.3,
+        "highMissed": 22.7,
+        "highChecking": 19.2,
+        "highBlocked": 8.4,
+        "queueMinutes": 11.4
+      },
+      "riskPerfect": {
+        "lowMinutes": 122.8,
+        "lowChecking": 10.3,
+        "lowMissed": 32.1,
+        "lowBlocked": 8.5,
+        "mediumMissed": 19,
+        "mediumMinutes": 89.8,
+        "highMissed": 11.5,
+        "highChecking": 31.8,
+        "highBlocked": 8.4,
+        "queueMinutes": 10.2
+      }
+    },
+    "against": {
+      "linesWords": {
+        "low": [
+          31.9,
+          28.6,
+          35.2
+        ],
+        "high": [
+          -0.7,
+          -1.3,
+          -0.1
+        ],
+        "lowFails": true,
+        "highFails": false,
+        "fails": true,
+        "reworkBelow": 11,
+        "reworkAbove": null
+      },
+      "overallWords": {
+        "low": [
+          30.2,
+          27.2,
+          33.3
+        ],
+        "high": [
+          -4,
+          -4.9,
+          -3.2
+        ],
+        "lowFails": true,
+        "highFails": false,
+        "fails": true,
+        "reworkBelow": 7.8,
+        "reworkAbove": null
+      },
+      "shipped": {
+        "low": [
+          29,
+          26,
+          32
+        ],
+        "high": [
+          -4.6,
+          -5.5,
+          -3.6
+        ],
+        "lowFails": true,
+        "highFails": false,
+        "fails": true,
+        "reworkBelow": 7.7,
+        "reworkAbove": null
+      },
+      "readbackWords": {
+        "low": [
+          22.3,
+          19.7,
+          24.8
+        ],
+        "high": [
+          -8.1,
+          -9.3,
+          -6.9
+        ],
+        "lowFails": true,
+        "highFails": false,
+        "fails": true,
+        "reworkBelow": 5.8,
+        "reworkAbove": null
+      },
+      "words": {
+        "low": [
+          -0.7,
+          -2.3,
+          1
+        ],
+        "high": [
+          -18.4,
+          -20.2,
+          -16.7
+        ],
+        "lowFails": false,
+        "highFails": false,
+        "fails": false,
+        "reworkBelow": null,
+        "reworkAbove": 24.5
+      },
+      "riskShuffled": {
+        "low": [
+          12.8,
+          10.4,
+          15.1
+        ],
+        "high": [
+          -10.2,
+          -11.5,
+          -8.9
+        ],
+        "lowFails": true,
+        "highFails": false,
+        "fails": true,
+        "reworkBelow": 9.2,
+        "reworkAbove": null
+      },
+      "riskPerfect": {
+        "low": [
+          -5.7,
+          -7.1,
+          -4.3
+        ],
+        "high": [
+          1,
+          0.6,
+          1.4
+        ],
+        "lowFails": false,
+        "highFails": true,
+        "fails": true,
+        "reworkBelow": null,
+        "reworkAbove": 10.1
+      }
+    },
+    "seen": {
+      "low": {
+        "low": 81,
+        "medium": 9.2,
+        "high": 9.9
+      },
+      "medium": {
+        "low": 4.6,
+        "medium": 76.6,
+        "high": 18.8
+      },
+      "high": {
+        "low": 4.7,
+        "medium": 0,
+        "high": 95.3
+      }
+    },
+    "counts": {
+      "cards": {
+        "low": 60004,
+        "medium": 36042,
+        "high": 23954
+      },
+      "mistakes": {
+        "low": 6041,
+        "medium": 3550,
+        "high": 2428
+      }
+    },
+    "fails": true
+  },
+  "ratedTooLowUpTo": {
+    "linesWords": 7,
+    "overallWords": 22,
+    "shipped": 23,
+    "readbackWords": 42,
+    "words": 100
+  },
+  "sweep": [
+    {
+      "name": "Main case",
+      "policies": {
+        "risk": {
+          "lowMinutes": 116.1,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 89,
+          "highMissed": 11.8,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 103.5,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 95.8,
+          "highMissed": 22.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.2,
+            27.5,
+            36.8
+          ],
+          "high": [
+            -0.4,
+            -1.2,
+            0.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.1,
+            25.8,
+            34.5
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.8,
+            24.5,
+            33.1
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.4,
+            17.8,
+            25
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.1,
+            -3.4,
+            1.2
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.8
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            12.6,
+            9.1,
+            16.1
+          ],
+          "high": [
+            -10.4,
+            -12.3,
+            -8.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.2,
+            -8.2,
+            -4.2
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "An ordinary mistake takes 2 minutes to repair",
+      "policies": {
+        "risk": {
+          "lowMinutes": 34.4,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 39.4,
+          "highMissed": 11.8,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 49.6,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 49.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 42.2,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 41.9,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 41.6,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 41.2,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 37.9,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 37.5,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 31.8,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 31.1,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 38.8,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 38.3,
+          "highMissed": 22.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 32.1,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 37.4,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -15.2,
+            -15.5,
+            -14.9
+          ],
+          "high": [
+            -0.4,
+            -1.2,
+            0.4
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            -7.8,
+            -8.3,
+            -7.4
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            -7.2,
+            -7.7,
+            -6.8
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.2
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            -3.5,
+            -3.8,
+            -3.3
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            2.6,
+            2.5,
+            2.8
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            -4.4,
+            -4.7,
+            -4.2
+          ],
+          "high": [
+            -10.4,
+            -12.3,
+            -8.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            2.3,
+            2.1,
+            2.4
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "An ordinary mistake takes 5 minutes to repair",
+      "policies": {
+        "risk": {
+          "lowMinutes": 43.2,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 44.7,
+          "highMissed": 11.8,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 53.3,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 52.8,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 46.9,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 46.4,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 46.5,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 45.8,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 44,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 43,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 40.9,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 39.4,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 45.7,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 44.5,
+          "highMissed": 22.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 41.8,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 42.8,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -10.1,
+            -10.9,
+            -9.3
+          ],
+          "high": [
+            -0.4,
+            -1.2,
+            0.4
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            -3.8,
+            -4.5,
+            -3
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            -3.4,
+            -4.1,
+            -2.7
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.2
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            -0.9,
+            -1.5,
+            -0.3
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            2.2,
+            1.9,
+            2.6
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            -2.6,
+            -3.2,
+            -2
+          ],
+          "high": [
+            -10.4,
+            -12.3,
+            -8.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            1.4,
+            1,
+            1.7
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "An ordinary mistake takes 10 minutes to repair",
+      "policies": {
+        "risk": {
+          "lowMinutes": 57.7,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 53.6,
+          "highMissed": 11.8,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 59.4,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 58.5,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 54.7,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 54,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 54.7,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 53.4,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 54.2,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 52.2,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 56.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 53.3,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 57.3,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 54.7,
+          "highMissed": 22.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 57.9,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 51.9,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -1.7,
+            -3.2,
+            -0.1
+          ],
+          "high": [
+            -0.4,
+            -1.2,
+            0.4
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            3,
+            1.6,
+            4.4
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            3.1,
+            1.7,
+            4.4
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            3.6,
+            2.4,
+            4.8
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            1.6,
+            0.8,
+            2.3
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            0.5,
+            -0.7,
+            1.6
+          ],
+          "high": [
+            -10.4,
+            -12.3,
+            -8.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -0.1,
+            -0.8,
+            0.5
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "An ordinary mistake takes 60 minutes to repair",
+      "policies": {
+        "risk": {
+          "lowMinutes": 203.7,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 142.2,
+          "highMissed": 11.8,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 120.7,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 115.6,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 132.8,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 129.2,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 136.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 129.8,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 155.5,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 144.1,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 208.7,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 192,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 172.8,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 157.3,
+          "highMissed": 22.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 218.9,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 142.4,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            82.9,
+            73.5,
+            92.3
+          ],
+          "high": [
+            -0.4,
+            -1.2,
+            0.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            70.8,
+            62,
+            79.6
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            67.4,
+            58.7,
+            76.1
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            48.1,
+            40.9,
+            55.4
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -5.1,
+            -9.7,
+            -0.5
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.8
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            30.9,
+            23.9,
+            37.9
+          ],
+          "high": [
+            -10.4,
+            -12.3,
+            -8.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -15.3,
+            -19.3,
+            -11.2
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "0% of cards rated too low",
+      "policies": {
+        "risk": {
+          "lowMinutes": 116.2,
+          "lowChecking": 13.2,
+          "lowMissed": 28.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 17.6,
+          "mediumMinutes": 87.6,
+          "highMissed": 10.8,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.5
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 102.6,
+          "lowChecking": 19.1,
+          "lowMissed": 22.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 20.8,
+          "mediumMinutes": 95.2,
+          "highMissed": 21.6,
+          "highChecking": 19.4,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.5
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.3,
+            27.6,
+            37
+          ],
+          "high": [
+            -1.5,
+            -2.1,
+            -0.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.2,
+            25.9,
+            34.6
+          ],
+          "high": [
+            -4.9,
+            -6,
+            -3.7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.9,
+            24.6,
+            33.2
+          ],
+          "high": [
+            -5.6,
+            -6.9,
+            -4.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.5,
+            17.9,
+            25.1
+          ],
+          "high": [
+            -8.7,
+            -10.4,
+            -7.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1,
+            -3.3,
+            1.3
+          ],
+          "high": [
+            -19.2,
+            -21.6,
+            -16.7
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 22.4
+        },
+        "riskShuffled": {
+          "low": [
+            13.6,
+            10,
+            17.2
+          ],
+          "high": [
+            -10.8,
+            -12.7,
+            -9
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.1,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.1,
+            -8.1,
+            -4.1
+          ],
+          "high": [
+            0.2,
+            -0.1,
+            0.4
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.7
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 0,
+          "medium": 81.3,
+          "high": 18.7
+        },
+        "high": {
+          "low": 0,
+          "medium": 0,
+          "high": 100
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "2% of cards rated too low",
+      "policies": {
+        "risk": {
+          "lowMinutes": 116.1,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 17.9,
+          "mediumMinutes": 88.3,
+          "highMissed": 11.6,
+          "highChecking": 31.4,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.5
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 103.1,
+          "lowChecking": 19,
+          "lowMissed": 22.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21,
+          "mediumMinutes": 95.6,
+          "highMissed": 21.8,
+          "highChecking": 19.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.5
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.2,
+            27.5,
+            36.8
+          ],
+          "high": [
+            -0.6,
+            -1.4,
+            0.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.1,
+            25.8,
+            34.5
+          ],
+          "high": [
+            -4,
+            -5.3,
+            -2.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.8,
+            24.5,
+            33.1
+          ],
+          "high": [
+            -4.8,
+            -6.1,
+            -3.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.4,
+            17.8,
+            25
+          ],
+          "high": [
+            -7.9,
+            -9.6,
+            -6.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.1,
+            -3.4,
+            1.2
+          ],
+          "high": [
+            -18.4,
+            -20.8,
+            -16
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            13,
+            9.5,
+            16.6
+          ],
+          "high": [
+            -10.3,
+            -12.1,
+            -8.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.2,
+            -8.2,
+            -4.2
+          ],
+          "high": [
+            1,
+            0.4,
+            1.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.6
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 1.9,
+          "medium": 79.4,
+          "high": 18.7
+        },
+        "high": {
+          "low": 1.9,
+          "medium": 0,
+          "high": 98.1
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "10% of cards rated too low",
+      "policies": {
+        "risk": {
+          "lowMinutes": 115.9,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.5,
+          "mediumMinutes": 89.5,
+          "highMissed": 12.5,
+          "highChecking": 29.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 104,
+          "lowChecking": 18.5,
+          "lowMissed": 23,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.3,
+          "mediumMinutes": 96.1,
+          "highMissed": 22.2,
+          "highChecking": 18.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32,
+            27.3,
+            36.6
+          ],
+          "high": [
+            0.3,
+            -0.7,
+            1.3
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            29.9,
+            25.6,
+            34.3
+          ],
+          "high": [
+            -3.1,
+            -4.4,
+            -1.7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.6,
+            24.3,
+            32.9
+          ],
+          "high": [
+            -3.8,
+            -5.2,
+            -2.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.7,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.2,
+            17.6,
+            24.8
+          ],
+          "high": [
+            -7,
+            -8.6,
+            -5.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.3,
+            -3.5,
+            1
+          ],
+          "high": [
+            -17.4,
+            -19.7,
+            -15.1
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 20.8
+        },
+        "riskShuffled": {
+          "low": [
+            12,
+            8.6,
+            15.4
+          ],
+          "high": [
+            -9.7,
+            -11.6,
+            -7.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.2,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.4,
+            -8.4,
+            -4.4
+          ],
+          "high": [
+            1.9,
+            1.1,
+            2.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.3
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 9.3,
+          "medium": 72,
+          "high": 18.7
+        },
+        "high": {
+          "low": 9.9,
+          "medium": 0,
+          "high": 90.1
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "20% of cards rated too low",
+      "policies": {
+        "risk": {
+          "lowMinutes": 115.6,
+          "lowChecking": 13.2,
+          "lowMissed": 28.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 19.4,
+          "mediumMinutes": 91.4,
+          "highMissed": 15,
+          "highChecking": 27.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.8
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 104.5,
+          "lowChecking": 17.9,
+          "lowMissed": 23.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.7,
+          "mediumMinutes": 96.5,
+          "highMissed": 23.4,
+          "highChecking": 18.2,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.8
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            31.7,
+            27,
+            36.3
+          ],
+          "high": [
+            2.8,
+            1.6,
+            3.9
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 11.1,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            29.6,
+            25.3,
+            33.9
+          ],
+          "high": [
+            -0.6,
+            -2.1,
+            0.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.9,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.3,
+            24,
+            32.5
+          ],
+          "high": [
+            -1.4,
+            -2.9,
+            0.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.7,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            20.9,
+            17.3,
+            24.5
+          ],
+          "high": [
+            -4.5,
+            -6.2,
+            -2.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.1,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.6,
+            -3.8,
+            0.6
+          ],
+          "high": [
+            -15,
+            -17.2,
+            -12.7
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 19.4
+        },
+        "riskShuffled": {
+          "low": [
+            11.2,
+            7.8,
+            14.5
+          ],
+          "high": [
+            -8.4,
+            -10.3,
+            -6.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.9,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.7,
+            -8.6,
+            -4.7
+          ],
+          "high": [
+            4.4,
+            3.2,
+            5.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 18.4,
+          "medium": 62.9,
+          "high": 18.7
+        },
+        "high": {
+          "low": 18.6,
+          "medium": 0,
+          "high": 81.4
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "40% of cards rated too low",
+      "policies": {
+        "risk": {
+          "lowMinutes": 114.9,
+          "lowChecking": 13.2,
+          "lowMissed": 28.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.7,
+          "mediumMinutes": 96.6,
+          "highMissed": 19,
+          "highChecking": 24,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.1
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 106.1,
+          "lowChecking": 16.7,
+          "lowMissed": 24.3,
+          "lowBlocked": 8.6,
+          "mediumMissed": 22.7,
+          "mediumMinutes": 98.3,
+          "highMissed": 24.3,
+          "highChecking": 16.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.1
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            31,
+            26.4,
+            35.6
+          ],
+          "high": [
+            6.8,
+            5.2,
+            8.4
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 11.3,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            28.9,
+            24.7,
+            33.2
+          ],
+          "high": [
+            3.4,
+            1.7,
+            5.1
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            27.6,
+            23.4,
+            31.8
+          ],
+          "high": [
+            2.7,
+            1,
+            4.3
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 7.9,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            20.2,
+            16.7,
+            23.7
+          ],
+          "high": [
+            -0.5,
+            -2.1,
+            1.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.3,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -2.3,
+            -4.4,
+            -0.2
+          ],
+          "high": [
+            -10.9,
+            -12.8,
+            -9
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 16.8
+        },
+        "riskShuffled": {
+          "low": [
+            8.8,
+            5.6,
+            12
+          ],
+          "high": [
+            -5.3,
+            -7,
+            -3.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.5,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -7.4,
+            -9.4,
+            -5.4
+          ],
+          "high": [
+            8.4,
+            6.8,
+            10
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 8.4
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 36.5,
+          "medium": 44.8,
+          "high": 18.7
+        },
+        "high": {
+          "low": 36.5,
+          "medium": 0,
+          "high": 63.5
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "5% of cards are high risk",
+      "policies": {
+        "risk": {
+          "lowMinutes": 113.4,
+          "lowChecking": 13.2,
+          "lowMissed": 27.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 17.7,
+          "mediumMinutes": 87.3,
+          "highMissed": 12.8,
+          "highChecking": 30.7,
+          "highBlocked": 8.2,
+          "queueMinutes": 9.8
+        },
+        "linesWords": {
+          "lowMinutes": 83.6,
+          "lowChecking": 31.8,
+          "lowMissed": 12,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 14,
+          "highChecking": 31.8,
+          "highBlocked": 8.2,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 85.3,
+          "lowChecking": 23.7,
+          "lowMissed": 15.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 18.5,
+          "highChecking": 23.9,
+          "highBlocked": 8.2,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 86.9,
+          "lowChecking": 23,
+          "lowMissed": 16,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 18.5,
+          "highChecking": 23.1,
+          "highBlocked": 8.2,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 93.1,
+          "lowChecking": 18.5,
+          "lowMissed": 19.5,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 24.1,
+          "highChecking": 18.6,
+          "highBlocked": 8.2,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 115.8,
+          "lowChecking": 10.3,
+          "lowMissed": 29.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 34.5,
+          "highChecking": 10.3,
+          "highBlocked": 8.2,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 105.2,
+          "lowChecking": 16.2,
+          "lowMissed": 24.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 23.1,
+          "mediumMinutes": 98.9,
+          "highMissed": 28.3,
+          "highChecking": 16.5,
+          "highBlocked": 8.2,
+          "queueMinutes": 9.8
+        },
+        "riskPerfect": {
+          "lowMinutes": 118.6,
+          "lowChecking": 10.3,
+          "lowMissed": 30.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 86.8,
+          "highMissed": 11.9,
+          "highChecking": 31.8,
+          "highBlocked": 8.2,
+          "queueMinutes": 8.3
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            29.8,
+            25.8,
+            33.9
+          ],
+          "high": [
+            -1.2,
+            -3,
+            0.7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11.5,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            28,
+            24.3,
+            31.8
+          ],
+          "high": [
+            -5.7,
+            -8.6,
+            -2.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.2,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            26.5,
+            22.8,
+            30.1
+          ],
+          "high": [
+            -5.7,
+            -8.6,
+            -2.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.1,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            20.3,
+            17.2,
+            23.4
+          ],
+          "high": [
+            -11.3,
+            -15.1,
+            -7.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.3,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -2.4,
+            -4.2,
+            -0.6
+          ],
+          "high": [
+            -21.7,
+            -26.9,
+            -16.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 16.4
+        },
+        "riskShuffled": {
+          "low": [
+            8.2,
+            5.6,
+            10.8
+          ],
+          "high": [
+            -15.5,
+            -19.8,
+            -11.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.1,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -5.2,
+            -6.9,
+            -3.5
+          ],
+          "high": [
+            0.9,
+            -0.1,
+            1.9
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 10.7
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 5,
+          "medium": 0,
+          "high": 95
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 39015,
+          "medium": 17950,
+          "high": 3035
+        },
+        "mistakes": {
+          "low": 3954,
+          "medium": 1744,
+          "high": 336
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "40% of cards are high risk",
+      "policies": {
+        "risk": {
+          "lowMinutes": 117.3,
+          "lowChecking": 13.2,
+          "lowMissed": 29.5,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.1,
+          "mediumMinutes": 91.1,
+          "highMissed": 11.5,
+          "highChecking": 30.8,
+          "highBlocked": 8.6,
+          "queueMinutes": 13
+        },
+        "linesWords": {
+          "lowMinutes": 85,
+          "lowChecking": 31.8,
+          "lowMissed": 12.6,
+          "lowBlocked": 8.5,
+          "mediumMissed": 11.9,
+          "mediumMinutes": 81.2,
+          "highMissed": 11.5,
+          "highChecking": 31.8,
+          "highBlocked": 8.6,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86.4,
+          "lowChecking": 23.8,
+          "lowMissed": 15.7,
+          "lowBlocked": 8.5,
+          "mediumMissed": 15.9,
+          "mediumMinutes": 84.8,
+          "highMissed": 15,
+          "highChecking": 23.7,
+          "highBlocked": 8.6,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 88.7,
+          "lowChecking": 23,
+          "lowMissed": 16.7,
+          "lowBlocked": 8.5,
+          "mediumMissed": 16.1,
+          "mediumMinutes": 84.6,
+          "highMissed": 15.3,
+          "highChecking": 23,
+          "highBlocked": 8.6,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.5,
+          "lowChecking": 18.5,
+          "lowMissed": 20.2,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.3,
+          "mediumMinutes": 89.7,
+          "highMissed": 19.1,
+          "highChecking": 18.5,
+          "highBlocked": 8.6,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117,
+          "lowChecking": 10.3,
+          "lowMissed": 30.4,
+          "lowBlocked": 8.5,
+          "mediumMissed": 29.1,
+          "mediumMinutes": 109.7,
+          "highMissed": 29.1,
+          "highChecking": 10.3,
+          "highBlocked": 8.6,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 98,
+          "lowChecking": 21.5,
+          "lowMissed": 20.3,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.1,
+          "mediumMinutes": 92.2,
+          "highMissed": 19.5,
+          "highChecking": 21.8,
+          "highBlocked": 8.6,
+          "queueMinutes": 13
+        },
+        "riskPerfect": {
+          "lowMinutes": 123.6,
+          "lowChecking": 10.3,
+          "lowMissed": 32.5,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.9,
+          "mediumMinutes": 91.5,
+          "highMissed": 10.3,
+          "highChecking": 31.8,
+          "highBlocked": 8.6,
+          "queueMinutes": 12.3
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.3,
+            27.2,
+            37.5
+          ],
+          "high": [
+            0,
+            -0.6,
+            0.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.9,
+            26,
+            35.8
+          ],
+          "high": [
+            -3.5,
+            -4.4,
+            -2.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.7,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.7,
+            23.9,
+            33.4
+          ],
+          "high": [
+            -3.8,
+            -4.7,
+            -2.9
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.7,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            22.8,
+            18.6,
+            27
+          ],
+          "high": [
+            -7.6,
+            -8.7,
+            -6.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 5.7,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            0.4,
+            -2.3,
+            3.1
+          ],
+          "high": [
+            -17.6,
+            -19.3,
+            -15.9
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 34.6
+        },
+        "riskShuffled": {
+          "low": [
+            19.3,
+            15.2,
+            23.4
+          ],
+          "high": [
+            -8,
+            -9.2,
+            -6.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.2,
+            -8.4,
+            -4
+          ],
+          "high": [
+            1.2,
+            0.8,
+            1.6
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.4
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 81.2,
+          "medium": 9,
+          "high": 9.8
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.2,
+          "high": 19
+        },
+        "high": {
+          "low": 4.5,
+          "medium": 0,
+          "high": 95.5
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 24075,
+          "medium": 11999,
+          "high": 23926
+        },
+        "mistakes": {
+          "low": 2415,
+          "medium": 1163,
+          "high": 2456
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "No facts missing",
+      "policies": {
+        "risk": {
+          "lowMinutes": 119.7,
+          "lowChecking": 11.1,
+          "lowMissed": 30.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.8,
+          "mediumMinutes": 89.3,
+          "highMissed": 11.7,
+          "highChecking": 30.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.5
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 105.7,
+          "lowChecking": 17.4,
+          "lowMissed": 23.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.9,
+          "mediumMinutes": 96.6,
+          "highMissed": 23.1,
+          "highChecking": 17.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.5
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            35.8,
+            30.9,
+            40.7
+          ],
+          "high": [
+            -0.5,
+            -1.3,
+            0.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            33.8,
+            29.3,
+            38.3
+          ],
+          "high": [
+            -3.9,
+            -5.1,
+            -2.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.2,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            32.4,
+            28,
+            36.9
+          ],
+          "high": [
+            -4.6,
+            -5.9,
+            -3.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            25,
+            21.4,
+            28.6
+          ],
+          "high": [
+            -7.8,
+            -9.4,
+            -6.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.8,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            2.5,
+            0.8,
+            4.3
+          ],
+          "high": [
+            -18.2,
+            -20.6,
+            -15.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "riskShuffled": {
+          "low": [
+            14.1,
+            10.9,
+            17.2
+          ],
+          "high": [
+            -11.3,
+            -13.2,
+            -9.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.2,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -2.6,
+            -3.8,
+            -1.3
+          ],
+          "high": [
+            1.1,
+            0.5,
+            1.7
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 7.4
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 89.8,
+          "medium": 10.2,
+          "high": 0
+        },
+        "medium": {
+          "low": 5.2,
+          "medium": 84.9,
+          "high": 9.9
+        },
+        "high": {
+          "low": 5.2,
+          "medium": 0,
+          "high": 94.8
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Facts missing on 30% of cards",
+      "policies": {
+        "risk": {
+          "lowMinutes": 108.3,
+          "lowChecking": 17.2,
+          "lowMissed": 24.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 16.6,
+          "mediumMinutes": 86.6,
+          "highMissed": 11.8,
+          "highChecking": 31,
+          "highBlocked": 8.5,
+          "queueMinutes": 13
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 12.2,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.6,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.3,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.5,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 99.1,
+          "lowChecking": 21.6,
+          "lowMissed": 20.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 19.8,
+          "mediumMinutes": 94.9,
+          "highMissed": 20.5,
+          "highChecking": 21.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 13
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 10.6,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            24.4,
+            20.3,
+            28.4
+          ],
+          "high": [
+            -0.4,
+            -1.1,
+            0.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11.2,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            22.3,
+            18.5,
+            26.2
+          ],
+          "high": [
+            -3.8,
+            -5,
+            -2.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            21,
+            17,
+            24.9
+          ],
+          "high": [
+            -4.5,
+            -5.8,
+            -3.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.5,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            13.6,
+            10,
+            17.2
+          ],
+          "high": [
+            -7.7,
+            -9.3,
+            -6.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 2.6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -8.9,
+            -12,
+            -5.7
+          ],
+          "high": [
+            -18.1,
+            -20.5,
+            -15.7
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 13.2
+        },
+        "riskShuffled": {
+          "low": [
+            9.2,
+            5.6,
+            12.7
+          ],
+          "high": [
+            -8.7,
+            -10.3,
+            -7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.7,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -14,
+            -17,
+            -11
+          ],
+          "high": [
+            1.2,
+            0.6,
+            1.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 10
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 63.2,
+          "medium": 7.3,
+          "high": 29.5
+        },
+        "medium": {
+          "low": 3.8,
+          "medium": 59.8,
+          "high": 36.5
+        },
+        "high": {
+          "low": 3.7,
+          "medium": 0,
+          "high": 96.3
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "High-risk mistakes half as common",
+      "policies": {
+        "risk": {
+          "lowMinutes": 116.1,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 89,
+          "highMissed": 12.5,
+          "highChecking": 30.7,
+          "highBlocked": 8.6,
+          "queueMinutes": 11.3
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 13,
+          "highChecking": 31.7,
+          "highBlocked": 8.6,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 15.5,
+          "highChecking": 23.7,
+          "highBlocked": 8.6,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 16.8,
+          "highChecking": 22.9,
+          "highBlocked": 8.6,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 19.2,
+          "highChecking": 18.4,
+          "highBlocked": 8.6,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.1,
+          "lowChecking": 10.3,
+          "lowMissed": 30,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 31.9,
+          "highChecking": 10.1,
+          "highBlocked": 8.6,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 103.4,
+          "lowChecking": 18.8,
+          "lowMissed": 22.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 95.8,
+          "highMissed": 23.3,
+          "highChecking": 19,
+          "highBlocked": 8.6,
+          "queueMinutes": 11.3
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 11.4,
+          "highChecking": 31.7,
+          "highBlocked": 8.6,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.2,
+            27.5,
+            36.8
+          ],
+          "high": [
+            -0.5,
+            -1.6,
+            0.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.1,
+            25.8,
+            34.5
+          ],
+          "high": [
+            -3,
+            -4.7,
+            -1.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.8,
+            24.5,
+            33.1
+          ],
+          "high": [
+            -4.3,
+            -6.2,
+            -2.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.4,
+            17.8,
+            25
+          ],
+          "high": [
+            -6.7,
+            -8.9,
+            -4.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1,
+            -3.3,
+            1.3
+          ],
+          "high": [
+            -19.3,
+            -22.8,
+            -15.9
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 22.4
+        },
+        "riskShuffled": {
+          "low": [
+            12.7,
+            9.2,
+            16.2
+          ],
+          "high": [
+            -10.8,
+            -13.4,
+            -8.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.2,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.2,
+            -8.2,
+            -4.2
+          ],
+          "high": [
+            1.1,
+            0.3,
+            1.9
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 631
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "High-risk mistakes twice as common",
+      "policies": {
+        "risk": {
+          "lowMinutes": 116.1,
+          "lowChecking": 13.2,
+          "lowMissed": 28.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 89,
+          "highMissed": 12.7,
+          "highChecking": 30.9,
+          "highBlocked": 8.4,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 84,
+          "lowChecking": 31.8,
+          "lowMissed": 12.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.8,
+          "mediumMinutes": 81.3,
+          "highMissed": 13.4,
+          "highChecking": 31.9,
+          "highBlocked": 8.4,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 86,
+          "lowChecking": 23.7,
+          "lowMissed": 15.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.5,
+          "mediumMinutes": 84.1,
+          "highMissed": 16.7,
+          "highChecking": 23.9,
+          "highBlocked": 8.4,
+          "queueMinutes": 14.3
+        },
+        "shipped": {
+          "lowMinutes": 87.3,
+          "lowChecking": 23,
+          "lowMissed": 16.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 84,
+          "highMissed": 17.4,
+          "highChecking": 23.2,
+          "highBlocked": 8.4,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 94.7,
+          "lowChecking": 18.5,
+          "lowMissed": 20,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.9,
+          "mediumMinutes": 88.9,
+          "highMissed": 20.6,
+          "highChecking": 18.7,
+          "highBlocked": 8.4,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 31,
+          "highChecking": 10.6,
+          "highBlocked": 8.4,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 103.6,
+          "lowChecking": 18.8,
+          "lowMissed": 22.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 95.8,
+          "highMissed": 23.3,
+          "highChecking": 19.3,
+          "highBlocked": 8.4,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.6,
+          "mediumMinutes": 88.1,
+          "highMissed": 11.5,
+          "highChecking": 31.9,
+          "highBlocked": 8.4,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            32.2,
+            27.5,
+            36.8
+          ],
+          "high": [
+            -0.7,
+            -1.3,
+            0
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            30.1,
+            25.8,
+            34.5
+          ],
+          "high": [
+            -4,
+            -5,
+            -3.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.8,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            28.8,
+            24.5,
+            33.1
+          ],
+          "high": [
+            -4.7,
+            -5.7,
+            -3.7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.6,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.4,
+            17.8,
+            25
+          ],
+          "high": [
+            -7.9,
+            -9.1,
+            -6.7
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.1,
+            -3.4,
+            1.2
+          ],
+          "high": [
+            -18.3,
+            -20,
+            -16.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 21.8
+        },
+        "riskShuffled": {
+          "low": [
+            12.5,
+            9.1,
+            16
+          ],
+          "high": [
+            -10.6,
+            -11.9,
+            -9.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -6.2,
+            -8.2,
+            -4.2
+          ],
+          "high": [
+            1.2,
+            0.8,
+            1.6
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.5
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 2478
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Mistakes in 2% of work",
+      "policies": {
+        "risk": {
+          "lowMinutes": 48.2,
+          "lowChecking": 13,
+          "lowMissed": 29.9,
+          "lowBlocked": 8.5,
+          "mediumMissed": 17.6,
+          "mediumMinutes": 47.7,
+          "highMissed": 10.9,
+          "highChecking": 30.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "linesWords": {
+          "lowMinutes": 56,
+          "lowChecking": 31.7,
+          "lowMissed": 12.2,
+          "lowBlocked": 8.5,
+          "mediumMissed": 9.9,
+          "mediumMinutes": 54.2,
+          "highMissed": 10.5,
+          "highChecking": 31.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 19
+        },
+        "overallWords": {
+          "lowMinutes": 50.8,
+          "lowChecking": 23.6,
+          "lowMissed": 16.9,
+          "lowBlocked": 8.5,
+          "mediumMissed": 13.7,
+          "mediumMinutes": 48.4,
+          "highMissed": 13.7,
+          "highChecking": 23.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 50.2,
+          "lowChecking": 22.9,
+          "lowMissed": 17.2,
+          "lowBlocked": 8.5,
+          "mediumMissed": 15.1,
+          "mediumMinutes": 48.5,
+          "highMissed": 13.7,
+          "highChecking": 22.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.7
+        },
+        "readbackWords": {
+          "lowMinutes": 47.3,
+          "lowChecking": 18.4,
+          "lowMissed": 19.8,
+          "lowBlocked": 8.5,
+          "mediumMissed": 17.9,
+          "mediumMinutes": 45.8,
+          "highMissed": 17.5,
+          "highChecking": 18.4,
+          "highBlocked": 8.5,
+          "queueMinutes": 11
+        },
+        "words": {
+          "lowMinutes": 46,
+          "lowChecking": 10.1,
+          "lowMissed": 31,
+          "lowBlocked": 8.5,
+          "mediumMissed": 29.7,
+          "mediumMinutes": 44.6,
+          "highMissed": 26.7,
+          "highChecking": 10.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 6
+        },
+        "riskShuffled": {
+          "lowMinutes": 48.7,
+          "lowChecking": 18.6,
+          "lowMissed": 21.5,
+          "lowBlocked": 8.5,
+          "mediumMissed": 20.1,
+          "mediumMinutes": 47.5,
+          "highMissed": 21.8,
+          "highChecking": 18.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "riskPerfect": {
+          "lowMinutes": 47.3,
+          "lowChecking": 10.1,
+          "lowMissed": 33.1,
+          "lowBlocked": 8.5,
+          "mediumMissed": 17.6,
+          "mediumMinutes": 45.6,
+          "highMissed": 10.2,
+          "highChecking": 31.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.1
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -7.7,
+            -9.8,
+            -5.7
+          ],
+          "high": [
+            0.4,
+            -0.8,
+            1.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 51.2,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            -2.6,
+            -4.4,
+            -0.8
+          ],
+          "high": [
+            -2.8,
+            -5,
+            -0.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 39.5,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            -2,
+            -3.8,
+            -0.3
+          ],
+          "high": [
+            -2.8,
+            -5,
+            -0.6
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 37.7,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            0.9,
+            -0.8,
+            2.6
+          ],
+          "high": [
+            -6.7,
+            -9.8,
+            -3.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 25.8,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            2.2,
+            1.2,
+            3.3
+          ],
+          "high": [
+            -15.8,
+            -20.4,
+            -11.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 125
+        },
+        "riskShuffled": {
+          "low": [
+            -0.5,
+            -2.1,
+            1.2
+          ],
+          "high": [
+            -10.9,
+            -14.6,
+            -7.1
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 32.8,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            0.9,
+            -0.1,
+            1.9
+          ],
+          "high": [
+            0.7,
+            -0.3,
+            1.7
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 43.7
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 622,
+          "medium": 364,
+          "high": 285
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Mistakes in 30% of work",
+      "policies": {
+        "risk": {
+          "lowMinutes": 291.3,
+          "lowChecking": 13.7,
+          "lowMissed": 29.6,
+          "lowBlocked": 8.5,
+          "mediumMissed": 18.3,
+          "mediumMinutes": 195.3,
+          "highMissed": 11.7,
+          "highChecking": 31,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.6
+        },
+        "linesWords": {
+          "lowMinutes": 159.6,
+          "lowChecking": 32,
+          "lowMissed": 12.9,
+          "lowBlocked": 8.5,
+          "mediumMissed": 12.4,
+          "mediumMinutes": 154.1,
+          "highMissed": 12.3,
+          "highChecking": 32,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.2
+        },
+        "overallWords": {
+          "lowMinutes": 182.4,
+          "lowChecking": 24.1,
+          "lowMissed": 16.3,
+          "lowBlocked": 8.5,
+          "mediumMissed": 16,
+          "mediumMinutes": 177.4,
+          "highMissed": 15.6,
+          "highChecking": 24,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.4
+        },
+        "shipped": {
+          "lowMinutes": 186,
+          "lowChecking": 23.3,
+          "lowMissed": 16.8,
+          "lowBlocked": 8.5,
+          "mediumMissed": 16.3,
+          "mediumMinutes": 179.5,
+          "highMissed": 16.1,
+          "highChecking": 23.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 14
+        },
+        "readbackWords": {
+          "lowMinutes": 214.1,
+          "lowChecking": 18.9,
+          "lowMissed": 20.4,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.3,
+          "mediumMinutes": 202.4,
+          "highMissed": 19.7,
+          "highChecking": 18.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.3
+        },
+        "words": {
+          "lowMinutes": 300.5,
+          "lowChecking": 10.9,
+          "lowMissed": 30.9,
+          "lowBlocked": 8.5,
+          "mediumMissed": 29.9,
+          "mediumMinutes": 287.8,
+          "highMissed": 30,
+          "highChecking": 10.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.5
+        },
+        "riskShuffled": {
+          "lowMinutes": 238.4,
+          "lowChecking": 19.3,
+          "lowMissed": 23.1,
+          "lowBlocked": 8.5,
+          "mediumMissed": 22.2,
+          "mediumMinutes": 228.5,
+          "highMissed": 22.3,
+          "highChecking": 19.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.6
+        },
+        "riskPerfect": {
+          "lowMinutes": 315.1,
+          "lowChecking": 10.9,
+          "lowMissed": 32.5,
+          "lowBlocked": 8.5,
+          "mediumMissed": 19.1,
+          "mediumMinutes": 200.4,
+          "highMissed": 10.8,
+          "highChecking": 32,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.5
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            131.7,
+            123.2,
+            140.2
+          ],
+          "high": [
+            -0.6,
+            -1,
+            -0.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 3.7,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            108.9,
+            100.6,
+            117.3
+          ],
+          "high": [
+            -3.9,
+            -4.6,
+            -3.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 2.6,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            105.3,
+            97.1,
+            113.4
+          ],
+          "high": [
+            -4.4,
+            -5.2,
+            -3.6
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 2.5,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            77.2,
+            70.7,
+            83.7
+          ],
+          "high": [
+            -8,
+            -9,
+            -7.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 1.9,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -9.2,
+            -13.4,
+            -5
+          ],
+          "high": [
+            -18.3,
+            -19.8,
+            -16.9
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 7.2
+        },
+        "riskShuffled": {
+          "low": [
+            52.9,
+            46.9,
+            58.9
+          ],
+          "high": [
+            -10.6,
+            -11.8,
+            -9.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 2.8,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -23.8,
+            -27.4,
+            -20.2
+          ],
+          "high": [
+            0.9,
+            0.6,
+            1.2
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 3.2
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 9008,
+          "medium": 5303,
+          "high": 3616
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Checks don't help at all",
+      "policies": {
+        "risk": {
+          "lowMinutes": 126.5,
+          "lowChecking": 13.2,
+          "lowMissed": 32.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 30.2,
+          "mediumMinutes": 124.1,
+          "highMissed": 32,
+          "highChecking": 30.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 151,
+          "lowChecking": 32,
+          "lowMissed": 34,
+          "lowBlocked": 8.6,
+          "mediumMissed": 32.7,
+          "mediumMinutes": 142.7,
+          "highMissed": 34.1,
+          "highChecking": 32,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.2
+        },
+        "overallWords": {
+          "lowMinutes": 139.3,
+          "lowChecking": 23.9,
+          "lowMissed": 32.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 31.2,
+          "mediumMinutes": 130,
+          "highMissed": 33,
+          "highChecking": 23.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.3
+        },
+        "shipped": {
+          "lowMinutes": 138.1,
+          "lowChecking": 23.2,
+          "lowMissed": 32.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 31.2,
+          "mediumMinutes": 129.2,
+          "highMissed": 32.8,
+          "highChecking": 23.2,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.9
+        },
+        "readbackWords": {
+          "lowMinutes": 131.4,
+          "lowChecking": 18.6,
+          "lowMissed": 32,
+          "lowBlocked": 8.6,
+          "mediumMissed": 30.2,
+          "mediumMinutes": 122,
+          "highMissed": 31.7,
+          "highChecking": 18.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 132.3,
+          "lowChecking": 18.9,
+          "lowMissed": 32.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 30.2,
+          "mediumMinutes": 122.4,
+          "highMissed": 31.9,
+          "highChecking": 19.2,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 29.8,
+          "mediumMinutes": 120.6,
+          "highMissed": 31.4,
+          "highChecking": 32,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.3
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -24.5,
+            -26,
+            -22.9
+          ],
+          "high": [
+            -2.1,
+            -2.9,
+            -1.3
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            -12.8,
+            -14.1,
+            -11.5
+          ],
+          "high": [
+            -1.1,
+            -1.7,
+            -0.4
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            -11.6,
+            -12.9,
+            -10.4
+          ],
+          "high": [
+            -0.8,
+            -1.4,
+            -0.2
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            -4.9,
+            -5.6,
+            -4.3
+          ],
+          "high": [
+            0.2,
+            0,
+            0.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 326,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            9.3,
+            7.6,
+            11
+          ],
+          "high": [
+            2,
+            1.2,
+            2.8
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "riskShuffled": {
+          "low": [
+            -5.8,
+            -6.4,
+            -5.2
+          ],
+          "high": [
+            0.1,
+            -0.2,
+            0.4
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            4.2,
+            3.5,
+            4.9
+          ],
+          "high": [
+            0.6,
+            0.1,
+            1
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Checks help half as much",
+      "policies": {
+        "risk": {
+          "lowMinutes": 120.8,
+          "lowChecking": 13.2,
+          "lowMissed": 30.3,
+          "lowBlocked": 8.6,
+          "mediumMissed": 25.3,
+          "mediumMinutes": 109.6,
+          "highMissed": 22.9,
+          "highChecking": 30.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 121.5,
+          "lowChecking": 31.9,
+          "lowMissed": 24.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 23.5,
+          "mediumMinutes": 115.5,
+          "highMissed": 24.7,
+          "highChecking": 31.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 115.7,
+          "lowChecking": 23.8,
+          "lowMissed": 25.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 24.1,
+          "mediumMinutes": 109.2,
+          "highMissed": 25.1,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.3
+        },
+        "shipped": {
+          "lowMinutes": 115.2,
+          "lowChecking": 23.1,
+          "lowMissed": 25.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 23.7,
+          "mediumMinutes": 107.5,
+          "highMissed": 25.2,
+          "highChecking": 23.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 112.1,
+          "lowChecking": 18.6,
+          "lowMissed": 25.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 25.2,
+          "mediumMinutes": 107.4,
+          "highMissed": 25.5,
+          "highChecking": 18.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 117.2,
+          "lowChecking": 10.3,
+          "lowMissed": 30.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 28.6,
+          "mediumMinutes": 108.8,
+          "highMissed": 29.9,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 119,
+          "lowChecking": 18.9,
+          "lowMissed": 27.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 26.2,
+          "mediumMinutes": 110.7,
+          "highMissed": 27.7,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 122.3,
+          "lowChecking": 10.3,
+          "lowMissed": 31.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 24.9,
+          "mediumMinutes": 106.5,
+          "highMissed": 21.9,
+          "highChecking": 31.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            -0.6,
+            -3.6,
+            2.3
+          ],
+          "high": [
+            -1.8,
+            -2.7,
+            -0.8
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": 31.1,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            5.1,
+            2.4,
+            7.9
+          ],
+          "high": [
+            -2.2,
+            -3.2,
+            -1.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 20.2,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            5.6,
+            2.8,
+            8.3
+          ],
+          "high": [
+            -2.3,
+            -3.3,
+            -1.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 19.2,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            8.7,
+            6,
+            11.3
+          ],
+          "high": [
+            -2.6,
+            -3.7,
+            -1.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 11.5,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            3.6,
+            1.8,
+            5.5
+          ],
+          "high": [
+            -7,
+            -8.5,
+            -5.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "riskShuffled": {
+          "low": [
+            1.8,
+            -0.6,
+            4.2
+          ],
+          "high": [
+            -4.8,
+            -6.1,
+            -3.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 22.7,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -1.5,
+            -3,
+            0
+          ],
+          "high": [
+            1,
+            0.4,
+            1.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 19.8
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "No tiring",
+      "policies": {
+        "risk": {
+          "lowMinutes": 102.1,
+          "lowChecking": 13.1,
+          "lowMissed": 24.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 14.9,
+          "mediumMinutes": 79.1,
+          "highMissed": 9.7,
+          "highChecking": 30.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.3
+        },
+        "linesWords": {
+          "lowMinutes": 74.5,
+          "lowChecking": 31.8,
+          "lowMissed": 9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 8.6,
+          "mediumMinutes": 72.1,
+          "highMissed": 9,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 77,
+          "lowChecking": 23.7,
+          "lowMissed": 12.4,
+          "lowBlocked": 8.6,
+          "mediumMissed": 11.9,
+          "mediumMinutes": 73.5,
+          "highMissed": 12.9,
+          "highChecking": 23.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.2
+        },
+        "shipped": {
+          "lowMinutes": 78,
+          "lowChecking": 23,
+          "lowMissed": 13,
+          "lowBlocked": 8.6,
+          "mediumMissed": 13.1,
+          "mediumMinutes": 76.4,
+          "highMissed": 13,
+          "highChecking": 23,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 84.4,
+          "lowChecking": 18.5,
+          "lowMissed": 16.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 79.5,
+          "highMissed": 16,
+          "highChecking": 18.5,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 107.8,
+          "lowChecking": 10.3,
+          "lowMissed": 27,
+          "lowBlocked": 8.6,
+          "mediumMissed": 26.7,
+          "mediumMinutes": 103.2,
+          "highMissed": 27.2,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 90.8,
+          "lowChecking": 18.8,
+          "lowMissed": 18.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.2,
+          "mediumMinutes": 87.2,
+          "highMissed": 18.8,
+          "highChecking": 19,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.3
+        },
+        "riskPerfect": {
+          "lowMinutes": 107.8,
+          "lowChecking": 10.3,
+          "lowMissed": 27,
+          "lowBlocked": 8.6,
+          "mediumMissed": 15.7,
+          "mediumMinutes": 79.5,
+          "highMissed": 9,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.2
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            27.7,
+            23.3,
+            32.1
+          ],
+          "high": [
+            0.7,
+            0.3,
+            1.2
+          ],
+          "lowFails": true,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": 12.1,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            25.1,
+            21.1,
+            29.1
+          ],
+          "high": [
+            -3.2,
+            -4.3,
+            -2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.9,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            24.1,
+            20.1,
+            28
+          ],
+          "high": [
+            -3.3,
+            -4.5,
+            -2.1
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.7,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            17.7,
+            14.5,
+            20.9
+          ],
+          "high": [
+            -6.3,
+            -7.8,
+            -4.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 6.9,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -5.7,
+            -7.5,
+            -3.9
+          ],
+          "high": [
+            -17.5,
+            -19.8,
+            -15.2
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 10.1
+        },
+        "riskShuffled": {
+          "low": [
+            11.3,
+            8.1,
+            14.5
+          ],
+          "high": [
+            -9.1,
+            -10.8,
+            -7.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 10,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -5.7,
+            -7.5,
+            -3.9
+          ],
+          "high": [
+            0.7,
+            0.3,
+            1.2
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 10.1
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "Tiring three times faster",
+      "policies": {
+        "risk": {
+          "lowMinutes": 132.1,
+          "lowChecking": 13.2,
+          "lowMissed": 34,
+          "lowBlocked": 8.6,
+          "mediumMissed": 23.8,
+          "mediumMinutes": 105.3,
+          "highMissed": 16.3,
+          "highChecking": 30.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "linesWords": {
+          "lowMinutes": 104.9,
+          "lowChecking": 31.8,
+          "lowMissed": 18.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 18.1,
+          "mediumMinutes": 99.8,
+          "highMissed": 18.9,
+          "highChecking": 31.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 19.1
+        },
+        "overallWords": {
+          "lowMinutes": 104.2,
+          "lowChecking": 23.8,
+          "lowMissed": 21.3,
+          "lowBlocked": 8.6,
+          "mediumMissed": 21.1,
+          "mediumMinutes": 100.5,
+          "highMissed": 22.2,
+          "highChecking": 23.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.3
+        },
+        "shipped": {
+          "lowMinutes": 106.8,
+          "lowChecking": 23.1,
+          "lowMissed": 22.5,
+          "lowBlocked": 8.6,
+          "mediumMissed": 20.9,
+          "mediumMinutes": 99.1,
+          "highMissed": 22.1,
+          "highChecking": 23.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.8
+        },
+        "readbackWords": {
+          "lowMinutes": 110.4,
+          "lowChecking": 18.6,
+          "lowMissed": 25.1,
+          "lowBlocked": 8.6,
+          "mediumMissed": 24.3,
+          "mediumMinutes": 104.7,
+          "highMissed": 25.7,
+          "highChecking": 18.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.1
+        },
+        "words": {
+          "lowMinutes": 128.8,
+          "lowChecking": 10.3,
+          "lowMissed": 33.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 32.7,
+          "mediumMinutes": 120.8,
+          "highMissed": 34.1,
+          "highChecking": 10.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 6.2
+        },
+        "riskShuffled": {
+          "lowMinutes": 119.6,
+          "lowChecking": 18.9,
+          "lowMissed": 28,
+          "lowBlocked": 8.6,
+          "mediumMissed": 26.4,
+          "mediumMinutes": 111.3,
+          "highMissed": 28.2,
+          "highChecking": 19.1,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.4
+        },
+        "riskPerfect": {
+          "lowMinutes": 138,
+          "lowChecking": 10.4,
+          "lowMissed": 36.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 23.5,
+          "mediumMinutes": 102.3,
+          "highMissed": 14.3,
+          "highChecking": 31.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.3
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            27.3,
+            22.8,
+            31.8
+          ],
+          "high": [
+            -2.6,
+            -3.8,
+            -1.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 12.2,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            27.9,
+            23.8,
+            32.1
+          ],
+          "high": [
+            -5.9,
+            -7.5,
+            -4.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.2,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            25.3,
+            21.2,
+            29.4
+          ],
+          "high": [
+            -5.7,
+            -7.3,
+            -4.2
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 8.4,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            21.7,
+            18,
+            25.4
+          ],
+          "high": [
+            -9.4,
+            -11.2,
+            -7.5
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 5.9,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            3.3,
+            0.8,
+            5.9
+          ],
+          "high": [
+            -17.7,
+            -20.1,
+            -15.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": null
+        },
+        "riskShuffled": {
+          "low": [
+            12.5,
+            9.2,
+            15.8
+          ],
+          "high": [
+            -11.8,
+            -13.8,
+            -9.8
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 9.3,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -5.9,
+            -8,
+            -3.7
+          ],
+          "high": [
+            2,
+            1.2,
+            2.8
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 9.9
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    },
+    {
+      "name": "The word check finds nothing",
+      "policies": {
+        "risk": {
+          "lowMinutes": 164.4,
+          "lowChecking": 12.9,
+          "lowMissed": 44.7,
+          "lowBlocked": 8.6,
+          "mediumMissed": 30.1,
+          "mediumMinutes": 123.4,
+          "highMissed": 19.7,
+          "highChecking": 30.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "linesWords": {
+          "lowMinutes": 103.7,
+          "lowChecking": 31.7,
+          "lowMissed": 18.6,
+          "lowBlocked": 8.6,
+          "mediumMissed": 20.2,
+          "mediumMinutes": 105.9,
+          "highMissed": 20.4,
+          "highChecking": 31.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 19
+        },
+        "overallWords": {
+          "lowMinutes": 111.6,
+          "lowChecking": 23.6,
+          "lowMissed": 23.8,
+          "lowBlocked": 8.6,
+          "mediumMissed": 25.5,
+          "mediumMinutes": 113.1,
+          "highMissed": 25.6,
+          "highChecking": 23.6,
+          "highBlocked": 8.5,
+          "queueMinutes": 14.1
+        },
+        "shipped": {
+          "lowMinutes": 114.1,
+          "lowChecking": 22.8,
+          "lowMissed": 24.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 26,
+          "mediumMinutes": 113.7,
+          "highMissed": 26.8,
+          "highChecking": 22.9,
+          "highBlocked": 8.5,
+          "queueMinutes": 13.7
+        },
+        "readbackWords": {
+          "lowMinutes": 126,
+          "lowChecking": 18.3,
+          "lowMissed": 30.3,
+          "lowBlocked": 8.6,
+          "mediumMissed": 31,
+          "mediumMinutes": 124,
+          "highMissed": 31.1,
+          "highChecking": 18.3,
+          "highBlocked": 8.5,
+          "queueMinutes": 11
+        },
+        "words": {
+          "lowMinutes": 166.2,
+          "lowChecking": 10,
+          "lowMissed": 46.2,
+          "lowBlocked": 8.6,
+          "mediumMissed": 46.7,
+          "mediumMinutes": 161.5,
+          "highMissed": 46.4,
+          "highChecking": 10,
+          "highBlocked": 8.5,
+          "queueMinutes": 6
+        },
+        "riskShuffled": {
+          "lowMinutes": 141.4,
+          "lowChecking": 18.6,
+          "lowMissed": 35.3,
+          "lowBlocked": 8.6,
+          "mediumMissed": 35.3,
+          "mediumMinutes": 136.8,
+          "highMissed": 35.4,
+          "highChecking": 18.8,
+          "highBlocked": 8.5,
+          "queueMinutes": 11.2
+        },
+        "riskPerfect": {
+          "lowMinutes": 174.4,
+          "lowChecking": 10,
+          "lowMissed": 48.9,
+          "lowBlocked": 8.6,
+          "mediumMissed": 30.6,
+          "mediumMinutes": 122.7,
+          "highMissed": 18,
+          "highChecking": 31.7,
+          "highBlocked": 8.5,
+          "queueMinutes": 10.1
+        }
+      },
+      "against": {
+        "linesWords": {
+          "low": [
+            60.7,
+            54.7,
+            66.7
+          ],
+          "high": [
+            -0.6,
+            -1.6,
+            0.3
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 7.1,
+          "reworkAbove": null
+        },
+        "overallWords": {
+          "low": [
+            52.8,
+            47.2,
+            58.5
+          ],
+          "high": [
+            -5.9,
+            -7.4,
+            -4.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 5,
+          "reworkAbove": null
+        },
+        "shipped": {
+          "low": [
+            50.3,
+            44.8,
+            55.8
+          ],
+          "high": [
+            -7,
+            -8.7,
+            -5.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 4.9,
+          "reworkAbove": null
+        },
+        "readbackWords": {
+          "low": [
+            38.4,
+            33.8,
+            42.9
+          ],
+          "high": [
+            -11.4,
+            -13.4,
+            -9.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 3.7,
+          "reworkAbove": null
+        },
+        "words": {
+          "low": [
+            -1.8,
+            -4.5,
+            1
+          ],
+          "high": [
+            -26.6,
+            -29.5,
+            -23.7
+          ],
+          "lowFails": false,
+          "highFails": false,
+          "fails": false,
+          "reworkBelow": null,
+          "reworkAbove": 18.7
+        },
+        "riskShuffled": {
+          "low": [
+            23,
+            18.7,
+            27.4
+          ],
+          "high": [
+            -15.6,
+            -17.9,
+            -13.4
+          ],
+          "lowFails": true,
+          "highFails": false,
+          "fails": true,
+          "reworkBelow": 5.9,
+          "reworkAbove": null
+        },
+        "riskPerfect": {
+          "low": [
+            -9.9,
+            -12.4,
+            -7.5
+          ],
+          "high": [
+            1.7,
+            0.9,
+            2.5
+          ],
+          "lowFails": false,
+          "highFails": true,
+          "fails": true,
+          "reworkBelow": null,
+          "reworkAbove": 6.8
+        }
+      },
+      "seen": {
+        "low": {
+          "low": 80.9,
+          "medium": 9.2,
+          "high": 9.9
+        },
+        "medium": {
+          "low": 4.8,
+          "medium": 76.5,
+          "high": 18.7
+        },
+        "high": {
+          "low": 4.8,
+          "medium": 0,
+          "high": 95.2
+        }
+      },
+      "counts": {
+        "cards": {
+          "low": 30085,
+          "medium": 17950,
+          "high": 11965
+        },
+        "mistakes": {
+          "low": 3054,
+          "medium": 1744,
+          "high": 1236
+        }
+      },
+      "fails": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Reader</title>
+<meta name="description" content="Compare what you asked for with what an agent plans to do.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Second Reader</h1>
+  <p>Paste what you asked for and what an agent plans to do. This page points out where the days, the numbers or the audience differ. The comparison is plain code and needs no key.</p>
+  <form id="compare">
+    <div class="pair">
+      <p><label for="asked">You asked</label><textarea id="asked" rows="4">Set Wednesday to 24 guests.</textarea></p>
+      <p class="yellow"><label for="change">It will change</label><textarea id="change" rows="4">Wednesday guests: 41 becomes 42</textarea></p>
+    </div>
+    <button type="submit">Compare</button>
+    <p id="result" role="status"></p>
+  </form>
+  <h2>Ask the reader agent</h2>
+  <p>Its two agents can weigh meaning too, on your own model key. Other agent sites can call them, after their visitor agrees. The comparison above then runs here, in a hidden page on this address. The text isn't sent to a server.</p>
+  <div id="log" role="log" aria-label="Conversation"></div>
+  <form id="ask">
+    <label for="message">Your message to the agent</label>
+    <textarea id="message" rows="3" data-agent-check="input"></textarea>
+    <button type="submit" data-agent-check="send">Send</button>
+  </form>
+  <details>
+    <summary>Model settings</summary>
+    <form id="setup">
+      <label for="key">API key</label><input id="key" type="password" autocomplete="off" data-agent-check="key">
+      <label for="model">Model</label><input id="model" value="alibaba/qwen3.8-flash" autocomplete="off">
+      <label for="router">Provider address</label><input id="router" type="url" value="https://api.otari.ai/api/v1" autocomplete="off">
+      <p>The key goes only to the provider address above and is forgotten when you close this tab.</p>
+      <button type="submit" data-agent-check="key-save">Save</button>
+    </form>
+  </details>
+  <p id="note" role="status"></p>
+  <p><a href="agent-manifest.json">Agent manifest</a> · <a href="second_reader.network.json">Agent network</a></p>
+</main>
+</body>
+</html>

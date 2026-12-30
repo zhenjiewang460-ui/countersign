@@ -1,0 +1,4 @@
+1. Reference runtime -> Second Reader: OK. Asked for localhost:49684, then website_compare_texts ran there and found the wrong number.
+2. Countersign -> official pizza example: OK. website_get_restaurant_state ran on http://localhost:63179 and returned its menu. Its order, a write, wasn't offered.
+
+Result: PASS. Both runtimes can call each other's networks and read-only checks. A script played the model.

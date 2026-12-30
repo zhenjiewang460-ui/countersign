@@ -1,0 +1,75 @@
+{
+  "brand": "Countersign",
+  "networks": [
+    {
+      "name": "saltmarsh_kitchen",
+      "front_man": "kitchen_lead",
+      "hocon": "./saltmarsh_kitchen.network.json",
+      "description": "Agents propose changes to a made-up community kitchen. You approve, send back and undo, and learn how well you catch mistakes.",
+      "tags": [
+        "human-oversight",
+        "trust-calibration",
+        "accessibility"
+      ],
+      "sample_queries": [
+        "Set Wednesday to 24 guests and order 20 kg of rice.",
+        "Check card C1 for me.",
+        "How well am I checking?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "Without a key, a scripted guide inside the page answers simple requests. It isn't a model and contacts no router. The visitor can choose any OpenAI-compatible provider."
+  },
+  "allowed_peers": [
+    "https://countersign-second-reader.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only partners listed in allowed_peers or linked by the visitor, and asks before each contact."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "read_board",
+      "read_card",
+      "read_my_record",
+      "change_guests",
+      "change_menu",
+      "change_shift",
+      "order_stock",
+      "hold_notice",
+      "release_notices"
+    ],
+    "effects": {
+      "read": [
+        "read_board",
+        "read_card",
+        "read_my_record"
+      ],
+      "write": [
+        "change_guests",
+        "change_menu",
+        "change_shift",
+        "order_stock",
+        "hold_notice"
+      ],
+      "irreversible": [
+        "release_notices"
+      ]
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "theme": {
+    "primary": "#1f3f7a"
+  }
+}

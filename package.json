@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "name": "countersign",
+  "version": "1.2.1",
+  "description": "An open agentic website that lets people find out whether they really check what agents ask them to approve.",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "partner": "node tools/serve.mjs partner-site 8081",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "simulate": "node tools/simulate.mjs",
+    "check:https": "node tools/https-check.mjs",
+    "check:model": "node tools/real-model.mjs"
+  }
+}

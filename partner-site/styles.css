@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #10182a); --ink: light-dark(#14203a, #eef2fb); --blue: light-dark(#1f3f7a, #a9c4ff); --on: light-dark(#fff, #0d1830); --line: light-dark(#7485a5, #7f90b3); }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 "Segoe UI", system-ui, sans-serif; border-top: 14px solid var(--blue); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+h1, h2, button { font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif; line-height: 1.1; }
+h1 { font-size: 2.6rem; margin: 0 0 .6rem; }
+h2 { margin-top: 2.4rem; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input, textarea { width: 100%; min-height: 44px; font: inherit; padding: 9px 11px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 4px; margin-bottom: 10px; }
+button { min-height: 44px; padding: 8px 20px; font-size: 1.1rem; font-weight: 600; color: var(--on); background: var(--blue); border: 0; border-radius: 4px; cursor: pointer; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair p { margin: 0; }
+.yellow textarea { background: #ffe689; color: #14203a; }
+#result:not(:empty) { font-size: 1.2rem; font-weight: 600; }
+#log p { white-space: pre-wrap; border-bottom: 1px solid var(--line); padding: 8px 0; margin: 0; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--blue); font-weight: 600; margin-top: 12px; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 600px) { .pair { grid-template-columns: 1fr; } }

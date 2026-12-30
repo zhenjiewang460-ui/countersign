@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countersign: is anyone checking the agent?</title>
+<meta name="description" content="Agents propose, you approve. Countersign shows exactly what each change does, lets you undo it, and measures how well you catch mistakes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main part</a>
+<header class="top">
+  <p class="brand">Countersign</p>
+  <nav aria-label="Main">
+    <a href="#pass">The pass</a>
+    <a href="#practice">Practice</a>
+    <a href="#trial">Trial</a>
+    <a href="#record">Your record</a>
+    <a href="#evidence">Does it help?</a>
+    <a href="#hood">Under the hood</a>
+  </nav>
+</header>
+<div class="stripes" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
+
+  <section id="pass" data-view aria-labelledby="pass-title">
+    <div class="intro">
+      <h1 id="pass-title">When you press Approve, are you really checking?</h1>
+      <div>
+        <p>This is for people who approve what AI does in their projects. Low risk takes one click. High risk is always checked line by line. Agents at this made-up kitchen propose changes to try it on, and a card is waiting below.</p>
+        <p class="row"><a class="button main" href="#practice">Try 10 practice cards</a><span class="hint">About two minutes. Some have a planted mistake.</span></p>
+      </div>
+    </div>
+    <div class="work">
+      <section class="chat" aria-labelledby="chat-title">
+        <h2 id="chat-title">Ask the kitchen agent</h2>
+        <p id="mode" class="mode"></p>
+        <div id="log" class="log" role="log" aria-label="Conversation" tabindex="0"></div>
+        <div id="ideas" class="ideas" role="group" aria-label="Requests to try"></div>
+        <form id="ask">
+          <label for="message">Your message to the agent</label>
+          <textarea id="message" rows="2" maxlength="1200" data-agent-check="input"></textarea>
+          <p class="row"><button id="send" class="button main" type="submit" data-agent-check="send">Send</button><button id="stop" class="button" type="button" aria-disabled="true">Stop</button></p>
+        </form>
+        <details id="settings">
+          <summary>Model settings</summary>
+          <form id="setup">
+            <p>Without a key, a scripted guide answers set requests. It isn't AI. With your own key, or a model on your computer, a real model runs the same agents.</p>
+            <label for="provider">Provider</label>
+            <select id="provider"></select>
+            <p id="provider-note" class="hint"></p>
+            <label for="key">API key</label>
+            <input id="key" type="password" autocomplete="off" spellcheck="false" data-agent-check="key">
+            <label for="model">Model</label>
+            <input id="model" autocomplete="off" spellcheck="false">
+            <label for="router">Provider address</label>
+            <input id="router" type="url" autocomplete="off" spellcheck="false">
+            <label class="tick"><input id="keep" type="checkbox"> Keep the key on this device after I close the tab</label>
+            <p class="hint">The key goes only to the provider address above. Your messages and the kitchen data the agent reads go there too. Use a key with a low spending limit.</p>
+            <p class="row"><button class="button main" type="submit" data-agent-check="key-save">Save</button><button id="forget" class="button" type="button">Remove key</button></p>
+          </form>
+          <form id="linking">
+            <label for="partner">Outside reader's address (optional)</label>
+            <input id="partner" type="url" autocomplete="off" spellcheck="false" placeholder="https://…/second_reader">
+            <p class="hint">An independent agent site that gives a second opinion. The page asks you before each contact.</p>
+            <p class="row"><button class="button" type="submit">Link it</button></p>
+          </form>
+          <div id="allowed"></div>
+          <p id="setup-note" role="status"></p>
+        </details>
+      </section>
+      <section class="queue" aria-labelledby="queue-title">
+        <h2 id="queue-title" tabindex="-1">Waiting for you</h2>
+        <div id="cards"></div>
+        <h2>Held notices</h2>
+        <div id="held"></div>
+      </section>
+    </div>
+    <div class="board">
+      <section aria-labelledby="week-title">
+        <h2 id="week-title">The kitchen now</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="This week"><table id="week"></table></div>
+        <p id="stock"></p>
+      </section>
+      <section aria-labelledby="done-title">
+        <h2 id="done-title" tabindex="-1">Done so far</h2>
+        <ol id="journal"></ol>
+      </section>
+    </div>
+  </section>
+
+  <section id="practice" data-view aria-labelledby="practice-title" hidden>
+    <h1 id="practice-title" tabindex="-1">Practice: catch the planted mistakes</h1>
+    <div id="round"></div>
+  </section>
+
+  <section id="trial" data-view aria-labelledby="trial-title" hidden>
+    <h1 id="trial-title" tabindex="-1">Trial: does checking by risk work for you?</h1>
+    <div id="trial-box"></div>
+  </section>
+
+  <section id="record" data-view aria-labelledby="record-title" hidden>
+    <h1 id="record-title" tabindex="-1">Your record</h1>
+    <div id="reading"></div>
+  </section>
+
+  <section id="evidence" data-view aria-labelledby="evidence-title" hidden>
+    <h1 id="evidence-title" tabindex="-1">In simulation, checking by risk protects what matters but misses its own target</h1>
+    <div id="proof"></div>
+  </section>
+
+  <section id="hood" data-view aria-labelledby="hood-title" hidden>
+    <h1 id="hood-title" tabindex="-1">Under the hood</h1>
+    <div id="inside"></div>
+  </section>
+</main>
+<footer>
+  <p>Saltmarsh Kitchen, its people and its guests are made up. Nothing here leaves the page except what you send to the model provider or partner you choose.</p>
+  <p><a href="agent-manifest.json">Agent manifest</a> <a href="saltmarsh_kitchen.network.json">Agent network</a> <a href="links.json">Links</a></p>
+</footer>
+<dialog id="question" aria-labelledby="question-title"></dialog>
+<div id="announce" class="quiet" role="status"></div>
+<noscript><p class="problem">Countersign runs its agents in your browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>

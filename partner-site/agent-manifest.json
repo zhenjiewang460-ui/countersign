@@ -1,0 +1,41 @@
+{
+  "brand": "Second Reader",
+  "networks": [
+    {
+      "name": "second_reader",
+      "front_man": "reader",
+      "hocon": "./second_reader.network.json",
+      "description": "Compares what a person asked for with what an agent plans to do."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./shared-actions.js",
+    "bridge": "./action-bridge.html",
+    "agentTools": [
+      "compare_texts"
+    ],
+    "effects": {
+      "read": [
+        "compare_texts"
+      ],
+      "write": [],
+      "irreversible": []
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  }
+}

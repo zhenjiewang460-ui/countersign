@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "saltmarsh_kitchen": {
+      "outside_reader": "https://countersign-second-reader.pages.dev/second_reader"
+    }
+  }
+}

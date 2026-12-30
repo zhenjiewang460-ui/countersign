@@ -1,0 +1,13 @@
+1. https://countersign.test:57979/ -> https://second-reader.test:57980/second_reader: OK. Asked first, then the partner's check ran on its own domain.
+2. Published headers: OK. Other sites can read the agent files, can't read the rest, and can't frame the page.
+3. Public partner https://pizza.wwaw.org/little_oven_pizza:
+   GET https://pizza.wwaw.org/agent-manifest.json
+   GET https://pizza.wwaw.org/links.json
+   GET https://pizza.wwaw.org/little_oven_pizza.network.json
+   GET https://pizza.wwaw.org/bridge/action-bridge.html
+   10:49:43 PM You were asked about https://pizza.wwaw.org (Ask its little_oven_pizza agents one question). Answer: allow.
+   10:49:43 PM Loaded the network little_oven_pizza from https://pizza.wwaw.org.
+   10:49:44 PM https://pizza.wwaw.org shares no checks with this site.
+   Answer: Agent: The outside reader says: (little_oven_assistant loaded and is ready, but the scripted guide can't play it. Add a key in Model settings to hear from it.)
+
+Result: PASS
